@@ -12,8 +12,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Unzip project
-        run: unzip -o OtoFlow-Android-Automation.zip
+      - name: Unzip and fix project
+        run: |
+          unzip -o OtoFlow-Android-Automation.zip
+          sed -i 's/val payload = .*/val payload = org.json.JSONObject().put("rule", ruleName).put("timestamp", System.currentTimeMillis()).toString()/' app/src/main/java/com/otoflow/automation/engine/AutomationEngine.kt
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
