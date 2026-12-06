@@ -1,4 +1,4 @@
-name: Build OtoFlow Android APK
+name: Build OtoFlow Pro v2 APK
 
 on:
   push:
@@ -12,10 +12,8 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Unzip and fix project
-        run: |
-          unzip -o OtoFlow-Android-Automation.zip
-          sed -i 's/val payload = .*/val payload = org.json.JSONObject().put("rule", ruleName).put("timestamp", System.currentTimeMillis()).toString()/' app/src/main/java/com/otoflow/automation/engine/AutomationEngine.kt
+      - name: Unzip project
+        run: unzip -o OtoFlow-Pro-v2.zip
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -34,5 +32,5 @@ jobs:
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: OtoFlow-Automation-APK
+          name: OtoFlow-Pro-v2-APK
           path: app/build/outputs/apk/debug/app-debug.apk
