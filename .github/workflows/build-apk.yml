@@ -12,8 +12,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Unzip project
-        run: unzip -o OtoFlow-Pro-v4.zip
+      - name: Unzip and fix project
+        run: |
+          unzip -o OtoFlow-Pro-v4.zip
+          python3 -c "p='app/src/main/java/com/otoflow/automation/service/AutomationForegroundService.kt'; t=open(p).read(); open(p,'w').write(t.replace('replace(\"\"\", \"\")', 'trim(34.toChar())'))"
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
